@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techmaze - Navigate puzzles, build worlds, and code your way out</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <!-- Motherboard Background -->
+    <div class="motherboard-bg">
+        <svg class="circuit-pattern" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <defs>
+                <pattern id="circuit" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M0 10 L5 10 L5 5 L10 5 M10 15 L15 15 L15 20 L20 20 M5 10 L5 15 M15 5 L15 10" 
+                          fill="none" stroke="rgba(76, 255, 154, 0.15)" stroke-width="0.3"/>
+                    <circle cx="5" cy="5" r="1" fill="rgba(76, 255, 154, 0.3)"/>
+                    <circle cx="15" cy="15" r="1" fill="rgba(76, 255, 154, 0.3)"/>
+                </pattern>
+            </defs>
+            <rect width="100" height="100" fill="url(#circuit)"/>
+        </svg>
+        <div class="circuit-trace trace-1"></div>
+        <div class="circuit-trace trace-2"></div>
+        <div class="circuit-trace trace-3"></div>
+        <div class="circuit-trace trace-4"></div>
+        <div class="circuit-node node-1"></div>
+        <div class="circuit-node node-2"></div>
+        <div class="circuit-node node-3"></div>
+        <div class="circuit-node node-4"></div>
+        <div class="circuit-node node-5"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo" aria-label="Techmaze Home">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 50 50" class="logo-svg">
+                        <circle cx="25" cy="25" r="23" fill="none" stroke="#4CFF9A" stroke-width="2"/>
+                        <circle cx="25" cy="25" r="18" fill="none" stroke="#4CFF9A" stroke-width="1" opacity="0.5"/>
+                        <path d="M25 8 L25 15 M25 35 L25 42 M8 25 L15 25 M35 25 L42 25" stroke="#4CFF9A" stroke-width="2"/>
+                        <circle cx="25" cy="25" r="8" fill="#4CFF9A" opacity="0.3"/>
+                        <circle cx="25" cy="25" r="4" fill="#4CFF9A"/>
+                    </svg>
+                </div>
+                <span class="logo-text">TECHMAZE</span>
+            </a>
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+                <li><a href="#rules" class="nav-link">Rules</a></li>
+                <li><a href="#" class="nav-link ai-policy-trigger">AI Policy</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home/Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-content">
+            <!-- Animated Robot -->
+            <div class="robot-container">
+                <svg class="robot-svg" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Antenna -->
+                    <g class="robot-antenna">
+                        <line x1="100" y1="20" x2="100" y2="45" stroke="#4CFF9A" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="100" cy="15" r="8" fill="#4CFF9A">
+                            <animate attributeName="opacity" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite"/>
+                        </circle>
+                    </g>
+                    
+                    <!-- Head -->
+                    <g class="robot-head">
+                        <rect x="50" y="45" width="100" height="80" rx="15" fill="#0a3d22" stroke="#4CFF9A" stroke-width="3"/>
+                        <rect x="55" y="50" width="90" height="70" rx="12" fill="#062515" opacity="0.5"/>
+                        
+                        <!-- Eyes -->
+                        <g class="robot-eyes">
+                            <ellipse cx="75" cy="75" rx="12" ry="15" fill="#1a5c3a"/>
+                            <ellipse cx="125" cy="75" rx="12" ry="15" fill="#1a5c3a"/>
+                            <circle cx="78" cy="72" r="5" fill="#4CFF9A">
+                                <animate attributeName="cy" values="72;74;72" dur="3s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="128" cy="72" r="5" fill="#4CFF9A">
+                                <animate attributeName="cy" values="72;74;72" dur="3s" repeatCount="indefinite"/>
+                            </circle>
+                        </g>
+                        
+                        <!-- Mouth -->
+                        <rect x="80" y="100" width="40" height="8" rx="4" fill="#4CFF9A" opacity="0.8">
+                            <animate attributeName="height" values="8;12;8" dur="2s" repeatCount="indefinite"/>
+                        </rect>
+                        
+                        <!-- Cheek lights -->
+                        <circle cx="60" cy="90" r="4" fill="#4CFF9A" opacity="0.6">
+                            <animate attributeName="opacity" values="0.3;0.8;0.3" dur="1s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="140" cy="90" r="4" fill="#4CFF9A" opacity="0.6">
+                            <animate attributeName="opacity" values="0.3;0.8;0.3" dur="1s" repeatCount="indefinite"/>
+                        </circle>
+                    </g>
+                    
+                    <!-- Body -->
+                    <g class="robot-body">
+                        <rect x="60" y="130" width="80" height="70" rx="10" fill="#0a3d22" stroke="#4CFF9A" stroke-width="3"/>
+                        <rect x="65" y="135" width="70" height="60" rx="8" fill="#062515" opacity="0.5"/>
+                        
+                        <!-- Chest panel -->
+                        <rect x="75" y="145" width="50" height="40" rx="5" fill="#1a5c3a" opacity="0.5"/>
+                        <circle cx="100" cy="165" r="12" fill="none" stroke="#4CFF9A" stroke-width="2">
+                            <animateTransform attributeName="transform" type="rotate" from="0 100 165" to="360 100 165" dur="10s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="100" cy="165" r="5" fill="#4CFF9A" opacity="0.8"/>
+                    </g>
+                    
+                    <!-- Arms -->
+                    <g class="robot-arm robot-arm-left">
+                        <rect x="30" y="135" width="25" height="12" rx="6" fill="#0a3d22" stroke="#4CFF9A" stroke-width="2"/>
+                        <circle cx="25" cy="141" r="8" fill="#4CFF9A" opacity="0.5"/>
+                    </g>
+                    <g class="robot-arm robot-arm-right">
+                        <rect x="145" y="135" width="25" height="12" rx="6" fill="#0a3d22" stroke="#4CFF9A" stroke-width="2"/>
+                        <circle cx="175" cy="141" r="8" fill="#4CFF9A" opacity="0.5"/>
+                    </g>
+                    
+                    <!-- Speech Bubble -->
+                    <g class="speech-bubble" id="robot-speech-bubble">
+                        <rect x="140" y="10" width="55" height="30" rx="8" fill="#4CFF9A" stroke="#062515" stroke-width="2"/>
+                        <polygon points="140,25 135,35 145,25" fill="#4CFF9A"/>
+                        <text x="167" y="30" text-anchor="middle" fill="#062515" font-size="8" font-weight="bold" font-family="Rajdhani" id="robot-speech-text">HI!</text>
+                    </g>
+                </svg>
+            </div>
+            
+            <h1 class="hero-title">
+                <span class="title-glow">TECHMAZE</span>
+            </h1>
+            <p class="hero-tagline">Navigate puzzles, build worlds, and code your way out.</p>
+            
+            <div class="hero-cta">
+                <button id="enter-dashboard-btn" class="btn btn-primary btn-large">
+                    <span class="btn-text">Enter Dashboard</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </div>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Challenges</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Hours</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">∞</span>
+                    <span class="stat-label">Possibilities</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-decoration">
+            <div class="floating-orb orb-1"></div>
+            <div class="floating-orb orb-2"></div>
+            <div class="floating-orb orb-3"></div>
+        </div>
+    </section>
+
+    <!-- Participant Info Modal -->
+    <div id="participant-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Welcome to Techmaze</h2>
+                <p class="modal-subtitle">Enter your details to begin your journey</p>
+            </div>
+            
+            <form id="participant-form">
+                <div class="form-group">
+                    <label for="participant-name">Full Name *</label>
+                    <input type="text" id="participant-name" name="name" required 
+                           placeholder="Enter your full name" autocomplete="name">
+                    <span class="input-glow"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="participant-class">Class/Year *</label>
+                    <input type="text" id="participant-class" name="class" required 
+                           placeholder="e.g., 12th Grade, CS Year 2" autocomplete="organization">
+                    <span class="input-glow"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="participant-email">Email (Optional)</label>
+                    <input type="email" id="participant-email" name="email" 
+                           placeholder="your@email.com" autocomplete="email">
+                    <span class="input-glow"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="participant-team">Team Name (Optional)</label>
+                    <input type="text" id="participant-team" name="team" 
+                           placeholder="Team name if participating in a team">
+                    <span class="input-glow"></span>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full">
+                    <span class="btn-text">Start Your Journey</span>
+                    <span class="btn-icon">🚀</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard-section hidden">
+        <div class="section-container">
+            <header class="section-header">
+                <div class="header-title">
+                    <h2>Your Mission Dashboard</h2>
+                    <div class="participant-info-display" id="participant-display">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </header>
+            
+            <div class="dashboard-grid">
+                <!-- Section 1: Decode & Conquer -->
+                <article class="dashboard-card" data-section="decode">
+                    <div class="card-banner decode-banner">
+                        <span class="banner-text">DECODE & CONQUER</span>
+                    </div>
+                    <div class="card-icon-large">🔐</div>
+                    <div class="card-header">
+                        <h3>Decode & Conquer</h3>
+                    </div>
+                    <p class="card-description">Crack cipher codes and decode hidden messages to unlock the secrets within.</p>
+                    <div class="card-status">
+                        <span class="status-pill status-locked" data-status="locked">Locked</span>
+                        <span class="timer-display" data-timer="decode">--:--:--</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-secondary btn-start" data-section="decode" disabled>
+                            <span class="btn-text">Start Mission</span>
+                        </button>
+                    </div>
+                    <div class="card-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-progress="decode"></div>
+                        </div>
+                        <span class="progress-text" data-progress-text="decode">0/8 challenges</span>
+                    </div>
+                </article>
+                
+                <!-- Section 2: Virtual Sculptors -->
+                <article class="dashboard-card" data-section="sculptors">
+                    <div class="card-banner sculptors-banner">
+                        <span class="banner-text">VIRTUAL SCULPTORS</span>
+                    </div>
+                    <div class="card-icon-large">🎨</div>
+                    <div class="card-header">
+                        <h3>Virtual Sculptors</h3>
+                    </div>
+                    <p class="card-description">Create a 3D Solar System model in Tinkercad and showcase your digital artistry.</p>
+                    <div class="card-status">
+                        <span class="status-pill status-locked" data-status="locked">Locked</span>
+                        <span class="timer-display" data-timer="sculptors">--:--:--</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-secondary btn-start" data-section="sculptors" disabled>
+                            <span class="btn-text">Start Mission</span>
+                        </button>
+                    </div>
+                    <div class="card-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-progress="sculptors"></div>
+                        </div>
+                        <span class="progress-text" data-progress-text="sculptors">Not started</span>
+                    </div>
+                </article>
+                
+                <!-- Section 3: Codecrafter's Odyssey -->
+                <article class="dashboard-card" data-section="codecrafter">
+                    <div class="card-banner codecrafter-banner">
+                        <span class="banner-text">CODECRAFTER'S ODYSSEY</span>
+                    </div>
+                    <div class="card-icon-large">💻</div>
+                    <div class="card-header">
+                        <h3>Codecrafter's Odyssey</h3>
+                    </div>
+                    <p class="card-description">Find QR codes across campus, assemble the code, and run it to complete your quest.</p>
+                    <div class="card-status">
+                        <span class="status-pill status-locked" data-status="locked">Locked</span>
+                        <span class="timer-display" data-timer="codecrafter">--:--:--</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-secondary btn-start" data-section="codecrafter" disabled>
+                            <span class="btn-text">Start Mission</span>
+                        </button>
+                    </div>
+                    <div class="card-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-progress="codecrafter"></div>
+                        </div>
+                        <span class="progress-text" data-progress-text="codecrafter">Not started</span>
+                    </div>
+                </article>
+            </div>
+            
+            <!-- AI Rules Modal -->
+            <div id="ai-rules-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="ai-rules-title">
+                <div class="modal-backdrop"></div>
+                <div class="modal-content ai-rules-content">
+                    <div class="ai-warning-header">
+                        <div class="ai-warning-icon">⚠️</div>
+                        <h2 id="ai-rules-title">AI Usage Policy</h2>
+                    </div>
+                    <div class="ai-rule-content">
+                        <p class="ai-rule-text"><strong>The Usage of AI is strictly prohibited.</strong></p>
+                        <p class="ai-rule-text">In case the team is caught using it, the team would be either <strong>disqualified</strong> or the <strong>points would be deducted</strong>.</p>
+                    </div>
+                    <button id="ai-rules-close-btn" class="btn btn-primary btn-full">
+                        <span class="btn-text">I Understand</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Detail Views -->
+    
+    <!-- Decode & Conquer Section -->
+    <section id="section-decode" class="section-detail hidden">
+        <div class="section-container">
+            <header class="section-detail-header">
+                <button class="btn btn-back" onclick="showDashboard()">
+                    <span class="btn-icon">←</span>
+                    <span class="btn-text">Back to Dashboard</span>
+                </button>
+                <div class="section-timer">
+                    <span class="timer-label">Time Remaining:</span>
+                    <span class="timer-value" id="decode-timer-display">01:00:00</span>
+                </div>
+                <button class="btn btn-danger btn-finish" data-section="decode">
+                    <span class="btn-text">Finish Early</span>
+                </button>
+            </header>
+            
+            <div class="section-content">
+                <div class="section-banner-css decode-banner-large">
+                    <div class="banner-icon">🔐</div>
+                    <h2 class="banner-title">DECODE & CONQUER</h2>
+                    <div class="banner-circuit"></div>
+                </div>
+                <h2>Decode & Conquer</h2>
+                <p class="section-instructions">
+                    Decode the following 8 cipher challenges. Each uses a different encryption method. 
+                    Type your answer in the input box below each challenge. Your answers are auto-saved.
+                </p>
+                
+                <div id="decode-challenges" class="challenges-grid">
+                    <!-- Challenges populated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Virtual Sculptors Section -->
+    <section id="section-sculptors" class="section-detail hidden">
+        <div class="section-container">
+            <header class="section-detail-header">
+                <button class="btn btn-back" onclick="showDashboard()">
+                    <span class="btn-icon">←</span>
+                    <span class="btn-text">Back to Dashboard</span>
+                </button>
+                <div class="section-timer">
+                    <span class="timer-label">Time Remaining:</span>
+                    <span class="timer-value" id="sculptors-timer-display">01:00:00</span>
+                </div>
+                <button class="btn btn-danger btn-finish" data-section="sculptors">
+                    <span class="btn-text">Finish Early</span>
+                </button>
+            </header>
+            
+            <div class="section-content">
+                <div class="section-banner-css sculptors-banner-large">
+                    <div class="banner-icon">🎨</div>
+                    <h2 class="banner-title">VIRTUAL SCULPTORS</h2>
+                    <div class="banner-circuit"></div>
+                </div>
+                <h2>Virtual Sculptors</h2>
+                <p class="section-instructions">
+                    Create a 3D digital model of the Solar System using Tinkercad. 
+                    Submit your work as an image or 3D file below.
+                </p>
+                
+                <div class="instruction-card">
+                    <h3>Steps to Complete:</h3>
+                    <ol>
+                        <li>Click the button below to open Tinkercad in a new tab</li>
+                        <li>Create your Solar System model with all planets</li>
+                        <li>Export as image (PNG/JPG) or 3D file (STL/OBJ)</li>
+                        <li>Upload your submission below</li>
+                    </ol>
+                    <a href="https://www.tinkercad.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        <span class="btn-text">🚀 Open Tinkercad</span>
+                    </a>
+                </div>
+                
+                <div class="upload-section">
+                    <form id="sculptors-form">
+                        <div class="form-group">
+                            <label for="sculptors-title">Submission Title *</label>
+                            <input type="text" id="sculptors-title" name="title" required 
+                                   placeholder="My Solar System Model">
+                            <span class="input-glow"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="sculptors-notes">Notes (Optional)</label>
+                            <textarea id="sculptors-notes" name="notes" rows="3" 
+                                      placeholder="Any additional notes about your creation..."></textarea>
+                            <span class="input-glow"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>File Upload *</label>
+                            <div class="file-upload-area" id="sculptors-upload-area">
+                                <input type="file" id="sculptors-file" name="file" 
+                                       accept=".png,.jpg,.jpeg,.stl,.obj" hidden>
+                                <div class="upload-prompt">
+                                    <span class="upload-icon">📁</span>
+                                    <p>Drag & drop your file here or click to browse</p>
+                                    <p class="upload-hint">Accepted: PNG, JPG, JPEG, STL, OBJ</p>
+                                </div>
+                                <div class="file-preview hidden" id="sculptors-preview">
+                                    <img id="sculptors-image-preview" src="" alt="Preview" class="image-preview hidden">
+                                    <div id="sculptors-file-info" class="file-info hidden">
+                                        <span class="file-name"></span>
+                                        <span class="file-size"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <span class="save-indicator" id="sculptors-save-indicator">✓ Saved</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Codecrafter's Odyssey Section -->
+    <section id="section-codecrafter" class="section-detail hidden">
+        <div class="section-container">
+            <header class="section-detail-header">
+                <button class="btn btn-back" onclick="showDashboard()">
+                    <span class="btn-icon">←</span>
+                    <span class="btn-text">Back to Dashboard</span>
+                </button>
+                <div class="section-timer">
+                    <span class="timer-label">Time Remaining:</span>
+                    <span class="timer-value" id="codecrafter-timer-display">01:00:00</span>
+                </div>
+                <button class="btn btn-danger btn-finish" data-section="codecrafter">
+                    <span class="btn-text">Finish Early</span>
+                </button>
+            </header>
+            
+            <div class="section-content">
+                <div class="section-banner-css codecrafter-banner-large">
+                    <div class="banner-icon">💻</div>
+                    <h2 class="banner-title">CODECRAFTER'S ODYSSEY</h2>
+                    <div class="banner-circuit"></div>
+                </div>
+                <h2>Codecrafter's Odyssey</h2>
+                <p class="section-instructions">
+                    Find 11 QR codes around campus, scan them to get Python code parts, 
+                    then assemble them in the correct order and run the program.
+                </p>
+                
+                <div class="instruction-card safety-note">
+                    <h3>⚠️ Safety First!</h3>
+                    <ul>
+                        <li>Stay with your group at all times</li>
+                        <li>Only access authorized campus areas</li>
+                        <li>Report any issues to event staff immediately</li>
+                    </ul>
+                </div>
+                
+                <div class="instruction-card">
+                    <h3>Steps to Complete:</h3>
+                    <ol>
+                        <li>Find and scan all 11 QR codes around campus</li>
+                        <li>Paste each code part in the corresponding input below</li>
+                        <li>Drag to reorder parts if needed</li>
+                        <li>Copy the combined code to <a href="https://www.onlinegdb.com" target="_blank" rel="noopener noreferrer">OnlineGDB</a></li>
+                        <li>Run the code and take a screenshot of the output</li>
+                        <li>Upload the screenshot below</li>
+                    </ol>
+                </div>
+                
+                <div class="code-parts-section">
+                    <h3>Code Parts</h3>
+                    <div id="code-parts-container" class="code-parts-grid">
+                        <!-- 11 code part inputs populated by JS -->
+                    </div>
+                    
+                    <div class="code-combine-section">
+                        <button id="combine-code-btn" class="btn btn-secondary">
+                            <span class="btn-text">🔗 Combine Code</span>
+                        </button>
+                        <button id="copy-code-btn" class="btn btn-outline">
+                            <span class="btn-text">📋 Copy Combined Code</span>
+                        </button>
+                    </div>
+                    
+                    <div class="combined-code-preview">
+                        <label>Combined Code Preview:</label>
+                        <pre id="combined-code-display"><code># Combined code will appear here...</code></pre>
+                    </div>
+                </div>
+                
+                <div class="upload-section">
+                    <h3>Submit Output Screenshot</h3>
+                    <form id="codecrafter-form">
+                        <div class="form-group">
+                            <label>Output Screenshot *</label>
+                            <div class="file-upload-area" id="codecrafter-upload-area">
+                                <input type="file" id="codecrafter-file" name="file" 
+                                       accept=".png,.jpg,.jpeg" hidden>
+                                <div class="upload-prompt">
+                                    <span class="upload-icon">📸</span>
+                                    <p>Drag & drop your screenshot here or click to browse</p>
+                                    <p class="upload-hint">Accepted: PNG, JPG, JPEG</p>
+                                </div>
+                                <div class="file-preview hidden" id="codecrafter-preview">
+                                    <img id="codecrafter-image-preview" src="" alt="Screenshot Preview" class="image-preview">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <span class="save-indicator" id="codecrafter-save-indicator">✓ Saved</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rules Section -->
+    <section id="rules" class="rules-section hidden">
+        <div class="section-container">
+            <header class="section-header">
+                <h2>Event Rules</h2>
+                <button class="btn btn-back" onclick="showHome()">
+                    <span class="btn-icon">←</span>
+                    <span class="btn-text">Back to Home</span>
+                </button>
+            </header>
+            
+            <div class="rules-content">
+                <div class="rule-card">
+                    <h3>📜 General Rules</h3>
+                    <ul>
+                        <li>All three sections must be completed in sequence</li>
+                        <li>Each section has a 1-hour time limit</li>
+                        <li>Once a section timer starts, it cannot be paused</li>
+                        <li>You can finish a section early to unlock the next one</li>
+                        <li>All work is auto-saved as you progress</li>
+                        <li>Refreshing the page will not reset your progress</li>
+                    </ul>
+                </div>
+                
+                <div class="rule-card">
+                    <h3>🔐 Decode & Conquer Rules</h3>
+                    <ul>
+                        <li>8 cipher challenges of varying difficulty</li>
+                        <li>You may use any decoding tools or resources</li>
+                        <li>Answers are case-insensitive</li>
+                        <li>Spaces and punctuation may be ignored in answers</li>
+                    </ul>
+                </div>
+                
+                <div class="rule-card">
+                    <h3>🎨 Virtual Sculptors Rules</h3>
+                    <ul>
+                        <li>Create a 3D model of the Solar System</li>
+                        <li>Include all 8 planets (Mercury through Neptune)</li>
+                        <li>Relative sizes and positions should be approximate</li>
+                        <li>Submit as image or 3D file format</li>
+                    </ul>
+                </div>
+                
+                <div class="rule-card">
+                    <h3>💻 Codecrafter's Odyssey Rules</h3>
+                    <ul>
+                        <li>Find all 11 QR codes around campus</li>
+                        <li>Assemble the Python code in correct order</li>
+                        <li>Run the code and capture the output</li>
+                        <li>Submit a clear screenshot of the console output</li>
+                        <li>Stay safe and follow campus guidelines</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo-icon-small">
+                    <svg viewBox="0 0 50 50" class="logo-svg">
+                        <circle cx="25" cy="25" r="23" fill="none" stroke="#4CFF9A" stroke-width="2"/>
+                        <circle cx="25" cy="25" r="4" fill="#4CFF9A"/>
+                    </svg>
+                </div>
+                <span class="footer-text">TECHMAZE</span>
+            </div>
+            <p class="footer-credits">Techmaze Event Portal © 2024</p>
+        </div>
+    </footer>
+
+    <!-- Confetti Container -->
+    <div id="confetti-container" class="confetti-container hidden"></div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="./app.js"></script>
+</body>
+</html>
